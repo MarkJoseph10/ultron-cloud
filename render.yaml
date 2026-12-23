@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ultron-cloud
+    runtime: docker
+    rootDir: ultron-cloud
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ULTRON_CLOUD_TOKEN
+        generateValue: true
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ALLOWED_CHAT_IDS
+        sync: false
+      - key: DATA_DIR
+        value: /tmp/ultron-data
